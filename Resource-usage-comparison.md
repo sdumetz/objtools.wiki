@@ -24,7 +24,7 @@ Each completed run writes glTF JSON, an external geometry buffer and external im
 | Sample | objtools | obj2gltf 3.2.0 | Blender 5.2.1 |
 | --- | --- | --- | --- |
 | Small, untextured | 12 MiB / ~0.1 s | 147 MiB / 1.0 s | 364 MiB / 2.9 s |
-| Large, untextured | 500 MiB / 22 s | 1.7 GiB / 63 s | **Stopped at the 8 GiB RSS guard**, after 12 s; incomplete |
+| Large, untextured | 500 MiB / 22 s | 1.7 GiB / 63 s | Failed at **8 GiB RSS guard**|
 | One large texture | 12 MiB / 0.3 s | 195 MiB / 1.2 s | 1.5 GiB / 5.6 s |
 | Several large textures | 12 MiB / 0.7 s | 189 MiB / 2.4 s | 1.5 GiB / 11 s |
 
