@@ -1,0 +1,31 @@
+Running texmetro on $WORK/one-texture/mesh.obj
+
+Mesh geometry
+  fn 198450
+  vn 99856
+  en 298305
+  en_b 1260
+  area 99225
+  boundary_len 1260
+  boundary_loops 1
+  nonmainf_edge 0
+  nonmanif_vert 0
+  connected_components 1
+  genus 0
+
+Texture atlas
+  en_uv 298305
+  en_uv_b 1260
+  area_uv 2.68435e+08
+  boundary_len_uv 65536
+  num_charts 1
+  num_null_charts 0
+  mapped_fraction 1
+  nfolds 0
+  occupancy 1
+  seam_discrepancy_avg 0
+  ntex 1
+
+  Texture name                       Resolution    Occupancy     Overlap       MIP-index
+  --------------------------------------------------------------------------------------
+  texture0.png                       16384x16384   1.000000      0.000000      15

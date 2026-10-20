@@ -1,0 +1,148 @@
+{
+  "outputs": [
+    {
+      "sample": "small",
+      "tool": "objtools",
+      "triangles": 19602,
+      "vertices_across_primitives": 10000,
+      "buffers": [
+        {
+          "name": "mesh.bin",
+          "bytes": 357612,
+          "sha256": "fb53cfba0583f26040b140b4a9222dda3fe53fcd8f18b9440db379c0e3b345ac"
+        }
+      ]
+    },
+    {
+      "sample": "small",
+      "tool": "obj2gltf",
+      "triangles": 19602,
+      "vertices_across_primitives": 10000,
+      "buffers": [
+        {
+          "name": "mesh.bin",
+          "bytes": 357612,
+          "sha256": "8ef6e6e796376170c6cd21a67991fafd23fe07626c33807ded7b7279669bbdee"
+        }
+      ]
+    },
+    {
+      "sample": "small",
+      "tool": "blender",
+      "triangles": 19602,
+      "vertices_across_primitives": 10000,
+      "buffers": [
+        {
+          "name": "mesh.bin",
+          "bytes": 357612,
+          "sha256": "70e6200ad6803fe8f74698470bcd81137cf55bfcda79c971b5a2308404c0634e"
+        }
+      ]
+    },
+    {
+      "sample": "large",
+      "tool": "objtools",
+      "triangles": 19987002,
+      "vertices_across_primitives": 10000000,
+      "buffers": [
+        {
+          "name": "mesh.bin",
+          "bytes": 479844024,
+          "sha256": "409413f638eb0073b9f1e2f9d41dda625c3b42d637a9a0a2678a442f47ad5331"
+        }
+      ]
+    },
+    {
+      "sample": "large",
+      "tool": "obj2gltf",
+      "triangles": 19987002,
+      "vertices_across_primitives": 10025009,
+      "buffers": [
+        {
+          "name": "mesh.bin",
+          "bytes": 480444240,
+          "sha256": "d732d8a4ed583870bb07ed20800fedb58060ca9414941d6025a497a28e8f27da"
+        }
+      ]
+    },
+    {
+      "sample": "one-texture",
+      "tool": "objtools",
+      "triangles": 198450,
+      "vertices_across_primitives": 99856,
+      "buffers": [
+        {
+          "name": "mesh.bin",
+          "bytes": 5576792,
+          "sha256": "9de4d809272363999b535567c24c5e73b23c7561cbfff3cafd5538002842feb1"
+        }
+      ]
+    },
+    {
+      "sample": "one-texture",
+      "tool": "obj2gltf",
+      "triangles": 198450,
+      "vertices_across_primitives": 99856,
+      "buffers": [
+        {
+          "name": "mesh.bin",
+          "bytes": 5576792,
+          "sha256": "67ca39654d8d671dfda5e45515456d43b649ef75e24bd2ab96c88dbbb32467c4"
+        }
+      ]
+    },
+    {
+      "sample": "one-texture",
+      "tool": "blender",
+      "triangles": 198450,
+      "vertices_across_primitives": 99856,
+      "buffers": [
+        {
+          "name": "mesh.bin",
+          "bytes": 5576792,
+          "sha256": "e7654da4a20d42f707cee6f84b899c85852d36de93018563b29d7ab817dca74d"
+        }
+      ]
+    },
+    {
+      "sample": "four-textures",
+      "tool": "objtools",
+      "triangles": 198450,
+      "vertices_across_primitives": 100804,
+      "buffers": [
+        {
+          "name": "mesh.bin",
+          "bytes": 4416428,
+          "sha256": "f447088788859694b324bf3909b4b554c6aeadab4bb4f976201f9e683715e51f"
+        }
+      ]
+    },
+    {
+      "sample": "four-textures",
+      "tool": "obj2gltf",
+      "triangles": 198450,
+      "vertices_across_primitives": 100804,
+      "buffers": [
+        {
+          "name": "mesh.bin",
+          "bytes": 4416428,
+          "sha256": "5f0eb3a10b48d66f9a46a5a8220cd2afa570275b5f2b8e3aac43e9c8fd710e55"
+        }
+      ]
+    },
+    {
+      "sample": "four-textures",
+      "tool": "blender",
+      "triangles": 198450,
+      "vertices_across_primitives": 100804,
+      "buffers": [
+        {
+          "name": "mesh.bin",
+          "bytes": 3819188,
+          "sha256": "a69bb049f5e5bdd4f5faad6873e7d312d9f8305192e31e79c8e3361ac991b771"
+        }
+      ]
+    }
+  ],
+  "constrained_geometry_matches_ordinary": true
+}

@@ -1,0 +1,34 @@
+Running texmetro on $WORK/four-textures/mesh.obj
+
+Mesh geometry
+  fn 198450
+  vn 99856
+  en 298305
+  en_b 1260
+  area 99225
+  boundary_len 1260
+  boundary_loops 1
+  nonmainf_edge 0
+  nonmanif_vert 0
+  connected_components 1
+  genus 0
+
+Texture atlas
+  en_uv 299250
+  en_uv_b 3150
+  area_uv 6.71089e+07
+  boundary_len_uv 81920
+  num_charts 4
+  num_null_charts 0
+  mapped_fraction 1
+  nfolds 0
+  occupancy 0.25
+  seam_discrepancy_avg 30
+  ntex 4
+
+  Texture name                       Resolution    Occupancy     Overlap       MIP-index
+  --------------------------------------------------------------------------------------
+  texture0.png                       8192x8192     0.250732      0.000000      14
+  texture1.png                       8192x8192     0.250854      0.000000      14
+  texture2.png                       8192x8192     0.250854      0.000000      14
+  texture3.png                       8192x8192     0.247559      0.000000      14

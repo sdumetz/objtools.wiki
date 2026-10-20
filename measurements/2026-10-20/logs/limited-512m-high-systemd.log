@@ -1,0 +1,8 @@
+Running as unit: objtools-comparison-512m-high.service
+Starting large-convert-objtools-512m-high
+{"name": "large-convert-objtools-512m-high", "command": ["$OBJTOOLS", "import", "$WORK/large/mesh.obj", "--progress", "-o", "$WORK/large/limited-512m-high/mesh.gltf"], "environment": {}, "exit_code": 0, "stopped": null, "elapsed_seconds": 48.806, "peak_rss_kib": 265884, "sampled_peak_anon_kib": 1000, "sampled_peak_rss_kib": 265780}
+Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+Service runtime: 48.859s
+CPU time consumed: 26.710s
+Memory peak: 386.1M (swap: 0B)

@@ -1,0 +1,31 @@
+Spooling OBJ: 100.0 MB
+Spooling OBJ: 200.0 MB
+Spooling OBJ: 300.0 MB
+Spooling OBJ: 400.0 MB
+Spooling OBJ: 500.0 MB
+Spooling OBJ: 600.0 MB
+Spooling OBJ: 700.0 MB
+Spooling OBJ: 800.0 MB
+Origin: 0 0 0
+Bounds: 0 0 0 → 2499 3999 0 (size 2499 × 3999 × 0)
+Converted 1000000 faces, 12064824 binary bytes
+Converted 2000000 faces, 24069624 binary bytes
+Converted 3000000 faces, 36074424 binary bytes
+Converted 4000000 faces, 48079224 binary bytes
+Converted 5000000 faces, 60084024 binary bytes
+Converted 6000000 faces, 72088824 binary bytes
+Converted 7000000 faces, 84093624 binary bytes
+Converted 8000000 faces, 96098424 binary bytes
+Converted 9000000 faces, 108103224 binary bytes
+Converted 10000000 faces, 120108024 binary bytes
+Converted 11000000 faces, 132112824 binary bytes
+Converted 12000000 faces, 144117624 binary bytes
+Converted 13000000 faces, 156122448 binary bytes
+Converted 14000000 faces, 168127248 binary bytes
+Converted 15000000 faces, 180132048 binary bytes
+Converted 16000000 faces, 192136848 binary bytes
+Converted 17000000 faces, 204141648 binary bytes
+Converted 18000000 faces, 216146448 binary bytes
+Converted 19000000 faces, 228151248 binary bytes
+Note: coordinates were encoded as float32 without recentering; use --center for georeferenced assets
+Wrote $WORK/large/limited-512m-high/mesh.gltf (19987002 faces, 1 meshes, 479844024 bytes of geometry)

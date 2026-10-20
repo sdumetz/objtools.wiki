@@ -1,0 +1,4 @@
+Origin: 0 0 0
+Bounds: 0 0 0 → 315 315 0 (size 315 × 315 × 0)
+Note: coordinates were encoded as float32 without recentering; use --center for georeferenced assets
+Wrote $WORK/one-texture/objtools/mesh.gltf (198450 faces, 1 meshes, 5576792 bytes of geometry)

@@ -1,0 +1,10 @@
+Vertices:           101k
+Faces:              198k
+Diffuse texels:     268M in 4 textures
+Texture occupancy:  0.250
+
+Texture                    Size  Occupancy
+mesh_texture_0.png    8192x8192  0.251
+mesh_texture_1.png    8192x8192  0.251
+mesh_texture_2.png    8192x8192  0.251
+mesh_texture_3.png    8192x8192  0.248

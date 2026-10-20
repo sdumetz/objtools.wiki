@@ -12,5 +12,7 @@
 
 - [Overview](How-it-works)
 - [Disk-backed conversion](Disk-backed-conversion)
+- [Resource usage comparison](Resource-usage-comparison)
+- [Comparison methodology](Resource-comparison-methodology)
 - [Texture occupancy calculation](Texture-occupancy)
 - [Development](Development)

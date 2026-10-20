@@ -1,0 +1,13 @@
+{
+  "texmetro_source_commit": "e1d650364ea9018668c6ad0b056244d912a86057",
+  "texmetro_reported_binary_sha256": "3a31bb8b7cf9d48ddf004663de7f7782abad52080f6d47c8d108d2f9b1cfb6e1",
+  "texmetro_initial_unknown_revision_binary_sha256": "67ef3ed26de1980daebfe85ee05f8eb2f39038b5b514312d954df914346fc94c",
+  "objtools_source_commit": "26f04b278fdba44c4bf10d0f56f31f28c205d117",
+  "objtools_release_binary_sha256": "652455169b1079d149b302e51fd16de9a273f2380531bc5b4c9203aa2508b61f",
+  "node_version": "24.2.0",
+  "obj2gltf_version": "3.2.0",
+  "gltf_transform_version": "4.5.0",
+  "blender_version": "5.2.1 LTS",
+  "blender_build": "9e2066aef7ef",
+  "note": "TexMetro table uses the known-build reports. Initial default-limit attempts are retained separately. Paths are normalized."
+}

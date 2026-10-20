@@ -1,0 +1,462 @@
+[
+  {
+    "name": "four-textures-convert-blender",
+    "command": [
+      "blender",
+      "--background",
+      "-noaudio",
+      "--factory-startup",
+      "--python-exit-code",
+      "1",
+      "--python",
+      "$WORK/blender_convert.py",
+      "--",
+      "$WORK/four-textures/mesh.obj",
+      "$WORK/four-textures/blender/mesh.gltf"
+    ],
+    "environment": {
+      "BLENDER_USER_CONFIG": "$WORK/blender-config"
+    },
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 10.707,
+    "peak_rss_kib": 1593504,
+    "sampled_peak_anon_kib": 1379304,
+    "sampled_peak_rss_kib": 1561004
+  },
+  {
+    "name": "four-textures-convert-obj2gltf",
+    "command": [
+      "node",
+      "node_modules/obj2gltf/bin/obj2gltf.js",
+      "-i",
+      "$WORK/four-textures/mesh.obj",
+      "-o",
+      "$WORK/four-textures/obj2gltf/mesh.gltf",
+      "--separate"
+    ],
+    "environment": {},
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 2.417,
+    "peak_rss_kib": 193608,
+    "sampled_peak_anon_kib": 136308,
+    "sampled_peak_rss_kib": 189556
+  },
+  {
+    "name": "four-textures-convert-objtools",
+    "command": [
+      "$OBJTOOLS",
+      "import",
+      "$WORK/four-textures/mesh.obj",
+      "-o",
+      "$WORK/four-textures/objtools/mesh.gltf"
+    ],
+    "environment": {},
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 0.705,
+    "peak_rss_kib": 12212,
+    "sampled_peak_anon_kib": 1056,
+    "sampled_peak_rss_kib": 11044
+  },
+  {
+    "name": "four-textures-inspect-objtools",
+    "command": [
+      "$OBJTOOLS",
+      "inspect",
+      "$WORK/four-textures/objtools/mesh.gltf"
+    ],
+    "environment": {},
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 0.81,
+    "peak_rss_kib": 41420,
+    "sampled_peak_anon_kib": 364,
+    "sampled_peak_rss_kib": 16808
+  },
+  {
+    "name": "four-textures-inspect-texmetro-known-build",
+    "command": [
+      "$TEXMETRO",
+      "$WORK/four-textures/mesh.obj",
+      "--json",
+      "$WORK/four-textures/texmetro-known-build.json"
+    ],
+    "environment": {
+      "QT_QPA_PLATFORM": "offscreen",
+      "QT_IMAGEIO_MAXALLOC": "2048"
+    },
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 19.167,
+    "peak_rss_kib": 1539612,
+    "sampled_peak_anon_kib": 1455060,
+    "sampled_peak_rss_kib": 1540092
+  },
+  {
+    "name": "four-textures-inspect-texmetro",
+    "command": [
+      "texmetro",
+      "$WORK/four-textures/mesh.obj",
+      "--json",
+      "$WORK/four-textures/texmetro.json"
+    ],
+    "environment": {
+      "QT_QPA_PLATFORM": "offscreen"
+    },
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 27.263,
+    "peak_rss_kib": 1539768,
+    "sampled_peak_anon_kib": 1455044,
+    "sampled_peak_rss_kib": 1540080
+  },
+  {
+    "name": "four-textures-inspect-transform",
+    "command": [
+      "node",
+      "node_modules/@gltf-transform/cli/bin/cli.js",
+      "inspect",
+      "$WORK/four-textures/objtools/mesh.gltf"
+    ],
+    "environment": {},
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 1.025,
+    "peak_rss_kib": 134636,
+    "sampled_peak_anon_kib": 70376,
+    "sampled_peak_rss_kib": 134912
+  },
+  {
+    "name": "large-convert-blender",
+    "command": [
+      "blender",
+      "--background",
+      "-noaudio",
+      "--factory-startup",
+      "--python-exit-code",
+      "1",
+      "--python",
+      "$WORK/blender_convert.py",
+      "--",
+      "$WORK/large/mesh.obj",
+      "$WORK/large/blender/mesh.gltf"
+    ],
+    "environment": {
+      "BLENDER_USER_CONFIG": "$WORK/blender-config"
+    },
+    "exit_code": -9,
+    "stopped": "Stopped by harness after sampled RSS exceeded 8 GiB",
+    "elapsed_seconds": 11.827,
+    "peak_rss_kib": 8480252,
+    "sampled_peak_anon_kib": 7503304,
+    "sampled_peak_rss_kib": 8480420
+  },
+  {
+    "name": "large-convert-obj2gltf",
+    "command": [
+      "node",
+      "node_modules/obj2gltf/bin/obj2gltf.js",
+      "-i",
+      "$WORK/large/mesh.obj",
+      "-o",
+      "$WORK/large/obj2gltf/mesh.gltf",
+      "--separate"
+    ],
+    "environment": {},
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 63.301,
+    "peak_rss_kib": 1819976,
+    "sampled_peak_anon_kib": 1364104,
+    "sampled_peak_rss_kib": 1417608
+  },
+  {
+    "name": "large-convert-objtools-512m-high",
+    "command": [
+      "$OBJTOOLS",
+      "import",
+      "$WORK/large/mesh.obj",
+      "--progress",
+      "-o",
+      "$WORK/large/limited-512m-high/mesh.gltf"
+    ],
+    "environment": {},
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 48.806,
+    "peak_rss_kib": 265884,
+    "sampled_peak_anon_kib": 1000,
+    "sampled_peak_rss_kib": 265780
+  },
+  {
+    "name": "large-convert-objtools",
+    "command": [
+      "$OBJTOOLS",
+      "import",
+      "$WORK/large/mesh.obj",
+      "-o",
+      "$WORK/large/objtools/mesh.gltf"
+    ],
+    "environment": {},
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 22.225,
+    "peak_rss_kib": 512472,
+    "sampled_peak_anon_kib": 1000,
+    "sampled_peak_rss_kib": 512792
+  },
+  {
+    "name": "large-inspect-objtools",
+    "command": [
+      "$OBJTOOLS",
+      "inspect",
+      "$WORK/large/objtools/mesh.gltf"
+    ],
+    "environment": {},
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 0.101,
+    "peak_rss_kib": 12212,
+    "sampled_peak_anon_kib": 40,
+    "sampled_peak_rss_kib": 316
+  },
+  {
+    "name": "large-inspect-transform",
+    "command": [
+      "node",
+      "node_modules/@gltf-transform/cli/bin/cli.js",
+      "inspect",
+      "$WORK/large/objtools/mesh.gltf"
+    ],
+    "environment": {},
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 10.23,
+    "peak_rss_kib": 1063484,
+    "sampled_peak_anon_kib": 998752,
+    "sampled_peak_rss_kib": 1062652
+  },
+  {
+    "name": "one-texture-convert-blender",
+    "command": [
+      "blender",
+      "--background",
+      "-noaudio",
+      "--factory-startup",
+      "--python-exit-code",
+      "1",
+      "--python",
+      "$WORK/blender_convert.py",
+      "--",
+      "$WORK/one-texture/mesh.obj",
+      "$WORK/one-texture/blender/mesh.gltf"
+    ],
+    "environment": {
+      "BLENDER_USER_CONFIG": "$WORK/blender-config"
+    },
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 5.617,
+    "peak_rss_kib": 1572576,
+    "sampled_peak_anon_kib": 1374972,
+    "sampled_peak_rss_kib": 1556352
+  },
+  {
+    "name": "one-texture-convert-obj2gltf",
+    "command": [
+      "node",
+      "node_modules/obj2gltf/bin/obj2gltf.js",
+      "-i",
+      "$WORK/one-texture/mesh.obj",
+      "-o",
+      "$WORK/one-texture/obj2gltf/mesh.gltf",
+      "--separate"
+    ],
+    "environment": {},
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 1.204,
+    "peak_rss_kib": 199716,
+    "sampled_peak_anon_kib": 135124,
+    "sampled_peak_rss_kib": 188224
+  },
+  {
+    "name": "one-texture-convert-objtools",
+    "command": [
+      "$OBJTOOLS",
+      "import",
+      "$WORK/one-texture/mesh.obj",
+      "-o",
+      "$WORK/one-texture/objtools/mesh.gltf"
+    ],
+    "environment": {},
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 0.301,
+    "peak_rss_kib": 12212,
+    "sampled_peak_anon_kib": 1052,
+    "sampled_peak_rss_kib": 9676
+  },
+  {
+    "name": "one-texture-inspect-objtools",
+    "command": [
+      "$OBJTOOLS",
+      "inspect",
+      "$WORK/one-texture/objtools/mesh.gltf"
+    ],
+    "environment": {},
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 0.702,
+    "peak_rss_kib": 42520,
+    "sampled_peak_anon_kib": 320,
+    "sampled_peak_rss_kib": 42624
+  },
+  {
+    "name": "one-texture-inspect-texmetro-known-build",
+    "command": [
+      "$TEXMETRO",
+      "$WORK/one-texture/mesh.obj",
+      "--json",
+      "$WORK/one-texture/texmetro-known-build.json"
+    ],
+    "environment": {
+      "QT_QPA_PLATFORM": "offscreen",
+      "QT_IMAGEIO_MAXALLOC": "2048"
+    },
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 18.572,
+    "peak_rss_kib": 4381880,
+    "sampled_peak_anon_kib": 4285372,
+    "sampled_peak_rss_kib": 4382252
+  },
+  {
+    "name": "one-texture-inspect-texmetro",
+    "command": [
+      "texmetro",
+      "$WORK/one-texture/mesh.obj",
+      "--json",
+      "$WORK/one-texture/texmetro.json"
+    ],
+    "environment": {
+      "QT_QPA_PLATFORM": "offscreen"
+    },
+    "exit_code": 255,
+    "stopped": null,
+    "elapsed_seconds": 23.547,
+    "peak_rss_kib": 4394220,
+    "sampled_peak_anon_kib": 4311704,
+    "sampled_peak_rss_kib": 4394560
+  },
+  {
+    "name": "one-texture-inspect-transform",
+    "command": [
+      "node",
+      "node_modules/@gltf-transform/cli/bin/cli.js",
+      "inspect",
+      "$WORK/one-texture/objtools/mesh.gltf"
+    ],
+    "environment": {},
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 0.602,
+    "peak_rss_kib": 133840,
+    "sampled_peak_anon_kib": 68908,
+    "sampled_peak_rss_kib": 132700
+  },
+  {
+    "name": "small-convert-blender",
+    "command": [
+      "blender",
+      "--background",
+      "-noaudio",
+      "--factory-startup",
+      "--python-exit-code",
+      "1",
+      "--python",
+      "$WORK/blender_convert.py",
+      "--",
+      "$WORK/small/mesh.obj",
+      "$WORK/small/blender/mesh.gltf"
+    ],
+    "environment": {
+      "BLENDER_USER_CONFIG": "$WORK/blender-config"
+    },
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 2.909,
+    "peak_rss_kib": 372784,
+    "sampled_peak_anon_kib": 196940,
+    "sampled_peak_rss_kib": 373184
+  },
+  {
+    "name": "small-convert-obj2gltf",
+    "command": [
+      "node",
+      "node_modules/obj2gltf/bin/obj2gltf.js",
+      "-i",
+      "$WORK/small/mesh.obj",
+      "-o",
+      "$WORK/small/obj2gltf/mesh.gltf",
+      "--separate"
+    ],
+    "environment": {},
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 1.006,
+    "peak_rss_kib": 150080,
+    "sampled_peak_anon_kib": 96184,
+    "sampled_peak_rss_kib": 149280
+  },
+  {
+    "name": "small-convert-objtools",
+    "command": [
+      "$OBJTOOLS",
+      "import",
+      "$WORK/small/mesh.obj",
+      "-o",
+      "$WORK/small/objtools/mesh.gltf"
+    ],
+    "environment": {},
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 0.108,
+    "peak_rss_kib": 11764,
+    "sampled_peak_anon_kib": 44,
+    "sampled_peak_rss_kib": 320
+  },
+  {
+    "name": "small-inspect-objtools",
+    "command": [
+      "$OBJTOOLS",
+      "inspect",
+      "$WORK/small/objtools/mesh.gltf"
+    ],
+    "environment": {},
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 0.101,
+    "peak_rss_kib": 12212,
+    "sampled_peak_anon_kib": 40,
+    "sampled_peak_rss_kib": 308
+  },
+  {
+    "name": "small-inspect-transform",
+    "command": [
+      "node",
+      "node_modules/@gltf-transform/cli/bin/cli.js",
+      "inspect",
+      "$WORK/small/objtools/mesh.gltf"
+    ],
+    "environment": {},
+    "exit_code": 0,
+    "stopped": null,
+    "elapsed_seconds": 0.405,
+    "peak_rss_kib": 133456,
+    "sampled_peak_anon_kib": 58912,
+    "sampled_peak_rss_kib": 121916
+  }
+]

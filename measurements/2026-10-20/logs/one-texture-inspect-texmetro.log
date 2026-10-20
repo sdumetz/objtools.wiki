@@ -1,0 +1,3 @@
+Running texmetro on $WORK/one-texture/mesh.obj
+qt.gui.imageio: QImageIOHandler: Rejecting image as it exceeds the current allocation limit of 256 megabytes
+Failed to load texture file $WORK/one-texture

@@ -1,0 +1,7 @@
+Running as unit: objtools-comparison-512m.service
+Starting large-convert-objtools-512m
+Finished with result: oom-kill
+Main processes terminated with: code=killed, status=9/KILL
+Service runtime: 11.961s
+CPU time consumed: 10.569s
+Memory peak: 512M (swap: 0B)
