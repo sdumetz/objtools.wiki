@@ -26,17 +26,23 @@ The monitor writes import logs, one-second RSS samples and a peak-memory report 
 
 ## Documentation
 
-The README covers installation, common commands and practical caveats. Detailed documentation lives in `docs/wiki/` in the main repository and is published to the GitHub wiki. Run the commands below from a checkout of the main repository.
+The README covers installation, common commands and practical caveats. Detailed documentation is maintained in this wiki, which has its own Git repository and history. Wiki sources are not tracked in the main repository.
 
-To publish updated pages, clone the wiki into a separate directory, copy the Markdown sources into it, review the diff, then commit and push:
+Clone the wiki to read or edit its Markdown pages locally:
 
 ```sh
 git clone git@github.com:sdumetz/objtools.wiki.git ../objtools.wiki
-cp docs/wiki/*.md ../objtools.wiki/
+```
+
+Edit the relevant pages in that checkout, then review and publish the changes:
+
+```sh
 git -C ../objtools.wiki diff
 git -C ../objtools.wiki add -- '*.md'
 git -C ../objtools.wiki commit -m "Update documentation"
 git -C ../objtools.wiki push
 ```
+
+For an existing checkout, run `git -C ../objtools.wiki pull --ff-only` before editing. Update the README and wiki at the appropriate level of detail when user-visible behaviour changes.
 
 [Documentation home](Home)

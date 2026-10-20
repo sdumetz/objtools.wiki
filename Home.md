@@ -11,4 +11,4 @@ objtools imports large OBJ and VRML meshes into glTF and reports model statistic
 - [Disk-backed conversion](Disk-backed-conversion): streaming pipeline, workspace sizing and memory use.
 - [Development](Development): checks, glTF validation and memory measurements.
 
-The versioned source for these pages lives in [docs/wiki](https://github.com/sdumetz/objtools/tree/main/docs/wiki). Update those files alongside code changes, then publish them to this wiki.
+These pages are versioned in the separate [wiki Git repository](https://github.com/sdumetz/objtools.wiki.git). See [Development](Development) for how to clone and update them.
