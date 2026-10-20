@@ -2,6 +2,24 @@
 
 A large mesh needs random access: faces refer to positions, texture coordinates and normals declared elsewhere in the source. objtools writes these attributes to temporary files, then maps those files into its address space. Geometry can therefore outgrow RAM while remaining available for direct lookup.
 
+## The geometry pipeline at a glance
+
+```mermaid
+flowchart TB
+    obj["OBJ"] --> read["Stream source records"]
+    vrml["VRML"] --> intermediate["Temporary OBJ / MTL"]
+    intermediate --> read
+    read --> attributes["Attribute spools on disk"]
+    read --> faces["Face spool on disk"]
+    faces --> group["Group faces on disk"]
+    group --> replay["Replay faces and generate missing normals,<br/>then triangulate and deduplicate"]
+    attributes -->|"Memory-mapped lookups"| replay
+    replay --> binary["Write vertices and indices"]
+    binary --> output["Publish .bin and textures,<br/>then .gltf"]
+```
+
+The diagram follows geometry through the workspace. Image handling runs alongside this path; its policies are described in [Images](Images). Each stage reads or writes files instead of collecting the whole mesh in a heap-owned data structure.
+
 ## Heap, mapped memory and disk
 
 These are different views of the importer's resource use:
@@ -15,6 +33,25 @@ These are different views of the importer's resource use:
 Mapping a file makes its records addressable like an array; it does not require loading the entire file into RAM. Fixed-width attribute records allow a face corner to look up its position, UV or normal directly, without a separate read system call for each lookup.
 
 Mapped pages count toward resident memory (RSS) while they are in RAM. They are backed by workspace files, so the operating system can reclaim them, writing modified pages back as needed. A high RSS can therefore include evictable file cache as well as the importer's heap. Virtual address space also grows with the mappings. See [Development](Development) for monitoring both RSS and anonymous memory during an import.
+
+```mermaid
+flowchart TB
+    subgraph process["Process address space"]
+        heap["Heap: current face and metadata"]
+        mapping["File mappings: attributes, faces and tables"]
+    end
+    subgraph ram["Physical RAM"]
+        anonymous["Anonymous memory for the heap"]
+        cache["Resident file pages in the OS page cache"]
+    end
+    disk["Workspace files on disk"]
+    heap --> anonymous
+    mapping -->|"Accessed pages"| cache
+    disk -->|"Load pages on demand"| cache
+    cache -->|"Write modified pages back"| disk
+```
+
+Heap allocations and mappings both occupy process address space. Only resident pages consume physical RAM. The operating system can evict file pages from the cache when it needs RAM; their contents remain in the workspace files, with modified pages written back first. Eviction changes RAM use without changing the mapped file's logical size.
 
 The geometry heap is bounded by one face plus small records per key. Metadata remains on the heap, so arbitrarily many objects or materials can still increase memory use. Image conversion has its own allocation limits and is described in [Images](Images).
 
