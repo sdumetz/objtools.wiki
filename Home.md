@@ -1,14 +1,22 @@
 # objtools documentation
 
-objtools imports large OBJ and VRML meshes into glTF and reports model statistics. Start with the [README](https://github.com/sdumetz/objtools#readme) for installation and common commands.
+objtools converts large OBJ and VRML meshes to glTF and reports model statistics. Installation, the complete command reference and inspection statistics are in the [README](https://github.com/sdumetz/objtools#readme).
 
-- [Command reference](Command-reference): import options, output files and error cleanup.
-- [Inspect](Inspect): statistic definitions, texture occupancy and supported glTF inputs.
-- [Georeferenced coordinates](Georeferenced-coordinates): precision, centering, origin metadata and axis conventions.
-- [Images](Images): reference, copy and conversion policies, formats and transparency.
-- [Materials](Materials): Phong-to-PBR mapping, MTL options and viewer compatibility.
-- [Geometry and format support](Geometry-and-format-support): objects, normals, triangulation, vertex colors and VRML limitations.
-- [Disk-backed conversion](Disk-backed-conversion): streaming pipeline, workspace sizing and memory use.
-- [Development](Development): checks, glTF validation and memory measurements.
+## Conversion
 
-These pages are versioned in the separate [wiki Git repository](https://github.com/sdumetz/objtools.wiki.git). See [Development](Development) for how to clone and update them.
+[Conversion](Conversion) describes what is preserved, converted or omitted:
+
+- [Supported formats and geometry](Geometry-and-format-support)
+- [Georeferenced coordinates](Georeferenced-coordinates)
+- [Image formats and texture handling](Images)
+- [Material approximations](Materials)
+
+## How it works
+
+[How it works](How-it-works) explains the implementation and its resource use:
+
+- [Disk-backed conversion](Disk-backed-conversion): the streaming pipeline, heap, memory mapping and workspace requirements.
+- [Texture occupancy calculation](Texture-occupancy): sampling rules and coverage maps.
+- [Development](Development): checks, glTF validation, memory measurements and wiki editing.
+
+The wiki has its own [Git repository](https://github.com/sdumetz/objtools.wiki.git); its sources are maintained separately from the main repository.

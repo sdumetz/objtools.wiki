@@ -26,7 +26,7 @@ The monitor writes import logs, one-second RSS samples and a peak-memory report 
 
 ## Documentation
 
-The README covers installation, common commands and practical caveats. Detailed documentation is maintained in this wiki, which has its own Git repository and history. Wiki sources are not tracked in the main repository.
+The README covers installation, the complete command reference and inspection statistics. This wiki has two sections: Conversion for format support and conversion policies, and How it works for implementation details. It has its own Git repository and history. Wiki sources are not tracked in the main repository.
 
 Clone the wiki to read or edit its Markdown pages locally:
 
@@ -45,4 +45,4 @@ git -C ../objtools.wiki push
 
 For an existing checkout, run `git -C ../objtools.wiki pull --ff-only` before editing. Update the README and wiki at the appropriate level of detail when user-visible behaviour changes.
 
-[Documentation home](Home)
+[How it works](How-it-works) · [Documentation home](Home)

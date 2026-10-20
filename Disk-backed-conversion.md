@@ -1,11 +1,73 @@
 # Disk-backed conversion
 
-OBJ is read once into position/UV/normal spools (plus a color spool when positions carry colors) and a sequential face spool. Negative indices are resolved when they appear; positive references are checked against final attribute counts. Once written, the attribute spools are memory-mapped: fixed-width records make every referenced attribute a direct lookup, without a system call per corner and without owning the model on the heap.
+A large mesh needs random access: faces refer to positions, texture coordinates and normals declared elsewhere in the source. objtools writes these attributes to temporary files, then maps those files into its address space. Geometry can therefore outgrow RAM while remaining available for direct lookup.
 
-Each (object, material, UV layout) becomes exactly one primitive, whatever its size, holding one vertex per distinct `(position, UV, normal)` corner; a color belongs to its position. Faces are first grouped by that key on disk. Objects are already contiguous in the face spool, and when materials interleave inside an object, a counting sort rewrites the spool into a memory-mapped file so each key's faces become contiguous, keeping their file order. The replay then triangulates polygons using ear clipping and deduplicates corners exactly against a memory-mapped table with one 28-byte entry per source position, holding that position's first `(UV, normal)` and its output index. Further combinations at the same position (seams) are chained in a second sparse mapped file. A generation number resets the table between primitives without clearing it. Vertices stream straight into the binary; indices go to a side spool as 32-bit values. When a primitive closes, its vertex count decides the index type: `UNSIGNED_SHORT` up to 65,535 vertices, `UNSIGNED_INT` above. glTF reserves each type's maximum value for primitive restart, so the cut-off is 65,535 and not 65,536. The only split happens when a primitive would exceed 4,294,967,295 vertices, the limit of 32-bit indices; it is reported as a warning. No global mesh optimization is performed: face order and file order of keys are kept.
+## Heap, mapped memory and disk
 
-Heap memory for geometry is bounded by one face, plus one small record per key. Grouping needs disk for a second face spool only when materials interleave. Deduplication uses 28 bytes per source position and 24 bytes per seam corner, in sparse files. Missing normals add one face replay pass and a 24-byte-per-source-position disk spool, mapped read-write. Mapped spool pages are file-backed page cache: the kernel keeps them resident while RAM is free and evicts them back to the workspace files under pressure, so they show up in the process's resident size (RSS) and address space without being able to exhaust memory. JSON metadata grows with the number of objects and (object, material) pairs, and is retained in memory. The exporter supports a single object or primitive larger than RAM; it does not promise constant memory for arbitrarily many objects and materials. OBJ statements, including lines joined by a trailing `\`, and VRML tokens are limited to 1 MiB, VRML nesting to 1,024 levels, and polygons to 4,096 corners; oversized records are rejected explicitly.
+These are different views of the importer's resource use:
 
-VRML is streamed through an IndexedFaceSet reader into a temporary OBJ/MTL, which then follows the same pipeline. This uses extra disk space and I/O but preserves the fixed-point coordinate path. Allow workspace space for the attribute/face spools, generated binary geometry and (for VRML) intermediate OBJ/MTL. Temporary files are removed on success or error unless `--keep-tmp` is set. The workspace defaults to the output's directory rather than the OS temporary directory, which is often RAM-backed (tmpfs) and would defeat the disk backing; keep `--tmp-dir` on a real disk. Random-access conversion benefits from an SSD once the spools outgrow free RAM. A disk that fills up while the smooth-normal spool is written through its mapping ends the process with a bus error (SIGBUS) instead of an error message.
+| Resource | What it holds | How it grows |
+| --- | --- | --- |
+| Heap | The current face, small records for each object/material/UV-layout key, and glTF metadata | Bounded per face, but grows with the number of objects and material combinations |
+| Workspace files | Source attributes, faces, deduplication tables, generated normals and output under construction | Grows with the geometry and its seams |
+| Memory-mapped pages | The portions of workspace files currently accessed | The operating system caches pages in RAM and can evict them under memory pressure |
 
-[Documentation home](Home)
+Mapping a file makes its records addressable like an array; it does not require loading the entire file into RAM. Fixed-width attribute records allow a face corner to look up its position, UV or normal directly, without a separate read system call for each lookup.
+
+Mapped pages count toward resident memory (RSS) while they are in RAM. They are backed by workspace files, so the operating system can reclaim them, writing modified pages back as needed. A high RSS can therefore include evictable file cache as well as the importer's heap. Virtual address space also grows with the mappings. See [Development](Development) for monitoring both RSS and anonymous memory during an import.
+
+The geometry heap is bounded by one face plus small records per key. Metadata remains on the heap, so arbitrarily many objects or materials can still increase memory use. Image conversion has its own allocation limits and is described in [Images](Images).
+
+## 1. Stream the source into workspace files
+
+OBJ is read once into separate position, UV and normal spools, a color spool when needed, and a sequential face spool. A spool is a temporary file written in source order. Negative indices are resolved as they appear; positive references are checked against the final attribute counts. The completed attribute spools are then memory-mapped.
+
+VRML first streams through an IndexedFaceSet reader into temporary OBJ/MTL files. Those files follow the same pipeline, preserving the [fixed-point coordinate path](Georeferenced-coordinates) at the cost of extra disk space and I/O.
+
+## 2. Group faces and generate missing normals
+
+Faces are grouped by object, material and UV layout so each combination can become one glTF primitive. Objects are already contiguous in the face spool. When materials interleave within an object, a counting sort writes a second, mapped face spool that makes each combination contiguous while preserving its face order.
+
+Missing normals require an additional replay of the faces. Their accumulated values live in a read-write mapped spool using 24 bytes per source position. The shading rules are described under [Normals and smoothing](Geometry-and-format-support#normals-and-smoothing).
+
+## 3. Triangulate and deduplicate vertices
+
+Each group's faces are replayed and triangulated by ear clipping. A primitive holds one vertex per distinct `(position, UV, normal)` corner; a color belongs to its position. The exact [triangulation rules](Geometry-and-format-support#triangulation) handle concave and imperfect polygons without keeping an object in memory.
+
+Deduplication uses a sparse mapped table with a 28-byte entry per source position. Each entry stores that position's first UV/normal combination and output index. Further combinations at the same position, such as UV seams, are chained in another sparse mapped file using 24 bytes per seam corner. A generation number resets the table between primitives without clearing the whole file.
+
+Vertices stream directly to the binary output. Indices first go to a side spool as 32-bit values. At the end of each primitive, its vertex count determines the final index type:
+
+| Vertex count | glTF index type |
+| --- | --- |
+| Up to 65,535 | `UNSIGNED_SHORT` |
+| Above 65,535 | `UNSIGNED_INT` |
+
+The cut-off follows glTF's reservation of each index type's maximum value for primitive restart. A primitive is split only if it would exceed 4,294,967,295 vertices, the 32-bit index limit, and this is reported as a warning. No global mesh optimization is performed: face order within each key and file order of keys are preserved.
+
+## 4. Publish the output and clean up
+
+Geometry is assembled in the private workspace before publication. The glTF JSON is written last, after its binary and any copied or converted textures. Existing output files are never overwritten. Publication of several files is not an atomic filesystem transaction; on a failed import, cleanup removes only output files created by that import.
+
+Temporary workspace files are removed on success or error unless `--keep-tmp` is set.
+
+## Planning workspace space
+
+Allow disk space for source attribute and face spools, deduplication tables, generated binary geometry and any converted images. Additional space depends on the source:
+
+- Interleaved materials need a second face spool for grouping.
+- UV and normal seams add entries to the seam table.
+- Missing normals need the 24-byte-per-position normal spool.
+- VRML needs intermediate OBJ/MTL files.
+
+Deduplication files are sparse: their logical sizes and allocated disk space can differ. Actual workspace requirements depend on the model and filesystem, so there is no single input-to-workspace size ratio.
+
+The workspace defaults to the output directory for `import`, and the input directory for `inspect`. Use `--tmp-dir` to choose another real disk. The operating system's temporary directory is often RAM-backed (`tmpfs`); putting the workspace there consumes memory rather than providing disk backing. An SSD helps once random attribute lookups outgrow the page cache.
+
+If the disk fills while generated smooth normals are being written through their mapping, the process can end with a bus error (SIGBUS) rather than a normal error message.
+
+## Input limits
+
+To bound individual parsing operations, OBJ statements (including lines joined by a trailing `\`) and VRML tokens are limited to 1 MiB, VRML nesting to 1,024 levels, and polygons to 4,096 corners. Oversized records are rejected explicitly.
+
+[How it works](How-it-works) · [Documentation home](Home)
