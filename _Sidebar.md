@@ -4,6 +4,8 @@
 
 - [Overview](Conversion)
 - [Supported formats and geometry](Geometry-and-format-support)
+- [glTF and GLB input](glTF-input)
+- [glTF extensions](glTF-extensions)
 - [Georeferenced coordinates](Georeferenced-coordinates)
 - [Image formats and texture handling](Images)
 - [Material approximations](Materials)

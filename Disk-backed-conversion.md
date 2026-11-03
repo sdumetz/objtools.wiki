@@ -90,6 +90,14 @@ Geometry is assembled in the private workspace before publication. The glTF JSON
 
 Temporary workspace files are removed on success or error unless `--keep-tmp` is set.
 
+## glTF and GLB input
+
+A glTF needs no attribute spools or deduplication, because its accessors already are fixed-width records. Each source buffer is memory-mapped, and for a GLB that is the `BIN` chunk. `data:` URIs are decoded into workspace files, and embedded images are written there too.
+
+The [rewrite](glTF-input) streams through one spool in the workspace: buffer views are copied whole, and indices are written anew. Normals and baked positions are then patched in place through a mapping of that spool, and the result is copied to the output's `.bin`. Allow disk space for about the size of that `.bin`, plus any decoded `data:` content.
+
+Heap use is the parsed JSON document and small records per mesh and accessor, not the geometry. A generated 32-million-triangle, 896 MB GLB imports in about 7 s with about 0.5 MiB of heap. The exception is `data:` URIs: their text is part of the JSON, so it is held in memory while the document is parsed. Very large models are better stored in external or GLB buffers.
+
 ## Planning workspace space
 
 Allow disk space for source attribute and face spools, deduplication tables, generated binary geometry and any converted images. Additional space depends on the source:

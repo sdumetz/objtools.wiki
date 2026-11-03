@@ -12,8 +12,10 @@ Position decimals, including scientific notation, are parsed directly into signe
 
 The origin and original bounds are recorded as decimal strings in `extras.objtools`. Restore a source position by undoing the optional axis rotation and adding the stored origin. The origin is not applied back as a scene translation, because that would defeat recentering.
 
+A glTF input may take the center in a new parent node instead of in its positions, as [glTF and GLB input](glTF-input#center-and-up-axis) explains. Either way, restore a source position from its world position, through the node transforms, by undoing the optional axis rotation and adding the stored origin. Importing an already centered file adds the new center to the recorded origin, so the origin stays the one to add back.
+
 ## Axis, units and alignment
 
-The default assumes Y-up input. `--up-axis z` gives each mesh node a rotation mapping `(x, y, z)` to `(x, z, -y)` in glTF's Y-up frame. Coordinates and origin metadata remain in the source frame. Source units are assumed to be metres; no CRS, reprojection or unit conversion is inferred. For sibling assets that must stay aligned, independently centering each file will give different origins; retain and account for the recorded origins.
+The default assumes Y-up input. `--up-axis z` gives each mesh node a rotation mapping `(x, y, z)` to `(x, z, -y)` in glTF's Y-up frame; a glTF input gets that rotation once, in a new parent node above its scene roots. Coordinates and origin metadata remain in the source frame. Source units are assumed to be metres; no CRS, reprojection or unit conversion is inferred. For sibling assets that must stay aligned, independently centering each file will give different origins; retain and account for the recorded origins.
 
 [Conversion](Conversion) · [Documentation home](Home)

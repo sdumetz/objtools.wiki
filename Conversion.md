@@ -1,6 +1,6 @@
 # Conversion
 
-`objtools import` converts OBJ or VRML IndexedFaceSet geometry into glTF 2.0 JSON with an external `.bin` buffer. Textures are referenced, copied or converted according to the image options. The [README](https://github.com/sdumetz/objtools#convert-a-model) contains the complete command reference and examples.
+`objtools import` converts OBJ, VRML IndexedFaceSet geometry, glTF or GLB into glTF 2.0 JSON with an external `.bin` buffer. Textures are referenced, copied or converted according to the image options. The [README](https://github.com/sdumetz/objtools#convert-a-model) contains the complete command reference and examples.
 
 ## Supported formats and geometry
 
@@ -8,15 +8,17 @@ OBJ support includes objects and groups, polygon triangulation, authored or gene
 
 See [Supported formats and geometry](Geometry-and-format-support) for exact coverage, normal generation, triangulation rules and VRML restrictions.
 
+A glTF or GLB is rewritten rather than rebuilt, so its nodes, skins, animations, materials and supported extensions are kept. [glTF and GLB input](glTF-input) gives what the output guarantees and how OBJ's rules apply, and [glTF extensions](glTF-extensions) lists the status of each extension.
+
 ## Georeferencing
 
-Large world coordinates can lose local detail when stored directly as glTF float32 values. `--center` subtracts the source bounding-box center before that conversion and records the origin in metadata. Axis conversion is supported; CRS reprojection and unit conversion are not inferred.
+Large world coordinates can lose local detail when stored directly as glTF float32 values. `--center` subtracts the source bounding-box center before that conversion and records the origin in metadata. A glTF that can't take the center in its positions gets it in a new parent node. Axis conversion is supported; CRS reprojection and unit conversion are not inferred.
 
 See [Georeferenced coordinates](Georeferenced-coordinates) for precision, origin recovery and alignment of sibling assets.
 
 ## Image formats and texture handling
 
-JPG and PNG can be used directly. Other supported formats are converted to JPEG or PNG. Reference/copy policy is independent of conversion; source images are never modified. PNG conversion preserves alpha, while JPEG composites transparency onto white.
+JPG and PNG can be used directly. Other supported formats are converted to JPEG or PNG, except that a glTF's WebP, AVIF and KTX2 images stay under their extensions. Reference/copy policy is independent of conversion; source images are never modified. PNG conversion preserves alpha, while JPEG composites transparency onto white.
 
 See [Images](Images) for supported input formats, all image policies and conversion limits.
 

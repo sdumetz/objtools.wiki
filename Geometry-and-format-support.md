@@ -1,6 +1,6 @@
 # Supported formats and geometry
 
-Import accepts OBJ (`.obj`) and VRML (`.wrl`, `.vrml`) and writes glTF 2.0 JSON with an external binary buffer. The supported VRML scene subset is listed below. For glTF inputs accepted by `inspect`, see the [README](https://github.com/sdumetz/objtools#inspect-a-model).
+Import accepts OBJ (`.obj`), VRML (`.wrl`, `.vrml`), glTF (`.gltf`) and GLB (`.glb`) and writes glTF 2.0 JSON with an external binary buffer. The supported VRML scene subset is listed below. For glTF and GLB, see [glTF and GLB input](glTF-input) and [glTF extensions](glTF-extensions). For the glTF inputs `inspect` accepts, see the [README](https://github.com/sdumetz/objtools#inspect-a-model).
 
 ## OBJ objects and groups
 

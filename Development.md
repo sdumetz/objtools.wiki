@@ -24,6 +24,20 @@ python3 tools/monitor_import.py input.obj destination/model.gltf --center --prog
 
 The monitor writes import logs, one-second RSS samples and a peak-memory report beside the model. RSS includes the mapped spools (evictable page cache); the anonymous figure is the importer's own heap.
 
+## End-to-end check against Blender
+
+`tools/e2e_blender` checks that a glTF looks the same after `import`. For each [Khronos sample asset](https://github.khronos.org/glTF-Assets/), it renders the source and the output in Blender from the same cameras, then compares the pixels and what Blender loaded.
+
+```sh
+cargo build --release
+python3 tools/e2e_blender/harness.py --models DamagedHelmet,Duck
+python3 tools/e2e_blender/harness.py --negative DamagedHelmet
+```
+
+It needs a release build, Blender on `PATH`, Pillow and network access. Validator results appear if `NODE_PATH` reaches `gltf-validator`. Downloads, renders and the report (`out/e2e/report.html`) stay in `out/e2e`, which git ignores. Results are saved as they come, so an interrupted run resumes. `--negative` breaks an output on purpose, to prove the difference is flagged.
+
+The full catalogue takes about two hours, so this isn't part of CI. The last results are in [glTF extensions](glTF-extensions#how-this-was-tested). `MeshoptCubeTest` shows as different on Blender 5.2, because its importer decodes meshopt's `COLOR` filter with the exponential one, which miscolours the source.
+
 ## Documentation
 
 The README covers installation, the complete command reference and inspection statistics. This wiki has two sections: Conversion for format support and conversion policies, and How it works for implementation details. It has its own Git repository and history. Wiki sources are not tracked in the main repository.
